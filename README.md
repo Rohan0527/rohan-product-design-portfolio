@@ -1,54 +1,14 @@
 # Rohan Gaikwad — Product Design Portfolio
 
-A cinematic, responsive portfolio showcasing Rohan Gaikwad's work and interests in UI/UX and product design. It features project case studies, design skills and process, an interactive resume, and multiple viewing profiles.
+A personal portfolio for showcasing product design and UI/UX projects, design skills and process, and professional information. The experience includes interactive project details, multiple portfolio views, an intro reel, and a resume viewer.
 
-## Getting started
+## Featured projects
 
-You need **Node.js 18 or later**.
+- **[BillWise — Personal Finance & Bill Management App](https://uxpilot.ai/s/43e5cf6321025e417daa33048baea207):** A mobile-first finance experience for recurring bills, due dates, shared expenses, and monthly spending.
+- **[Sanovia — Healthcare Appointment Booking App](https://uxpilot.ai/s/540510b118a1cb13ce64acf96d92cda9):** An appointment-booking experience for doctor discovery, appointment slots, and appointment management.
+- **[ReWear — Sustainable Fashion Marketplace](https://uxpilot.ai/s/1aeaa550593bfe2d3e5a83e6c0d72834):** An e-commerce experience for product discovery, search filters, product details, and checkout.
 
-```bash
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite (usually <http://localhost:5173>).
-
-To create and preview a production build:
-
-```bash
-npm run build
-npm run preview
-```
-
-The production site is output to `dist/`. Deploy that directory to Vercel, Netlify, or another static host. For GitHub Pages or another host that serves the site from a subpath, configure Vite's `base` option for that path before building.
-
-## Portfolio content
-
-Most portfolio copy and project details are maintained in [`src/data/portfolio.ts`](src/data/portfolio.ts).
-
-| Content | Data |
-| --- | --- |
-| Name, role, introduction, contact details, social links | `profile` |
-| Education | `education` |
-| Project descriptions, tools, features, links, thumbnails | `projects` |
-| Skills and supporting notes | `skillCategories`, `skillEvidence` |
-| Design journey and process | `seasons` |
-| Design focus cards and intro slides | `topPicks`, `introSlides` |
-| Profile choices and section order | `viewerProfiles` |
-
-Project thumbnails are in `public/images/projects/`. The resume PDF and generated portrait and social-share images are in `public/assets/`.
-
-### Rebuilding portrait and share images
-
-The `npm run images` script uses Sharp to generate the responsive WebP portraits and `og-image.jpg` in `public/assets/`. It expects `pic1.jpeg` (the high-resolution photo) and `pic.png` (the transparent cutout mask) in the project root. These source images are not included in the repository; the existing generated assets can be used without running this script.
-
-## Projects featured
-
-- **BillWise — Personal Finance & Bill Management App:** Mobile finance experience for recurring bills, due dates, shared expenses, and monthly spending.
-- **Sanovia — Healthcare Appointment Booking App:** Appointment-booking experience for doctor discovery, slot selection, and appointment management.
-- **ReWear — Sustainable Fashion Marketplace:** E-commerce experience for product discovery, filtering, product details, and checkout.
-
-The projects focus on product design and interactive prototypes, with Figma, FigJam, and design-system practices represented in the portfolio.
+The links above are the project destinations configured in the portfolio.
 
 ## Technology
 
@@ -58,26 +18,66 @@ The projects focus on product design and interactive prototypes, with Figma, Fig
 - Framer Motion 11
 - Lenis smooth scrolling
 
+## Getting started
+
+Requires **Node.js 18 or later** and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite, usually <http://localhost:5173>.
+
+## Build and preview
+
+Create a production build and serve it locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+The static production site is generated in `dist/`.
+
 ## Project structure
 
 ```text
-src/
-  data/portfolio.ts       Portfolio content and project data
-  components/             Portfolio sections, cards, and overlays
-  hooks/                  Smooth scrolling, media queries, section progress
-  App.tsx                 Main experience and view/profile composition
-  index.css               Global styles
 public/
-  assets/                 Portraits, resume PDF, and social-share image
-  images/projects/        Project thumbnails
+  assets/                 Portraits, resume PDF, social-share image
+  images/projects/        BillWise, Sanovia, and ReWear thumbnails
 scripts/
   build-images.mjs        Portrait and social-share image generator
+src/
+  components/             Portfolio sections, project cards, and overlays
+  data/portfolio.ts       Portfolio content, project details, and links
+  hooks/                  Smooth scrolling, media queries, section progress
+  App.tsx                 Main experience and portfolio-view composition
+  index.css               Global styles
+  main.tsx                Application entry point
+index.html                Page metadata and Vite entry
+package.json              Dependencies and npm scripts
+vite.config.ts            Vite and build configuration
+tsconfig*.json            TypeScript configuration
 ```
+
+## Portfolio assets and content
+
+- Project thumbnails are stored in `public/images/projects/`.
+- The resume PDF is `public/assets/Rohan-Gaikwad-Resume-2026.pdf`.
+- Portrait and social-sharing images are stored in `public/assets/`.
+- Project descriptions, contact and social links, skills, and other portfolio content are maintained in `src/data/portfolio.ts`.
+
+The optional `npm run images` script regenerates the portrait and social-sharing assets. It requires `pic1.jpeg` and `pic.png` in the project root; those source images are not included in the repository. The existing generated assets are sufficient for normal development and production builds.
+
+## Deployment
+
+The project is built as a static Vite site. In the current setup, the GitHub repository is connected to Vercel for automatic deployment from `main`. Check the Vercel deployment status to confirm whether a particular push has completed.
 
 ## Accessibility and interaction
 
-- The experience respects the user's reduced-motion preference.
-- Touch devices use tap interactions and swipeable project rails; hover-only effects are limited to precise-pointer devices.
+- The experience respects the reduced-motion preference.
+- Touch devices use tap interactions and swipeable project rails.
 - The opening sequence can be skipped with **Enter** or **Esc**.
 - The intro reel supports **Space** to pause, **Left/Right Arrow** to change slides, and **Esc** to close.
 - Project and resume overlays can be closed with **Esc**.
