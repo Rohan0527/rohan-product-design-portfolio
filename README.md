@@ -1,96 +1,83 @@
-# Rohan Gaikwad — Portfolio
+# Rohan Gaikwad — Product Design Portfolio
 
-A portfolio for **Rohan Gaikwad**, focused on UI/UX and product design, user research, and Python web applications.
+A cinematic, responsive portfolio showcasing Rohan Gaikwad's work and interests in UI/UX and product design. It features project case studies, design skills and process, an interactive resume, and multiple viewing profiles.
 
-## Run it locally
+## Getting started
 
-Requires **Node.js 18+**.
+You need **Node.js 18 or later**.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually http://localhost:5173).
+Open the local URL printed by Vite (usually <http://localhost:5173>).
 
-Production build:
+To create and preview a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The static site is written to `dist/` and can be deployed as-is to Vercel, Netlify, GitHub Pages or any static host.
+The production site is output to `dist/`. Deploy that directory to Vercel, Netlify, or another static host. For GitHub Pages or another host that serves the site from a subpath, configure Vite's `base` option for that path before building.
 
-## Updating the content
+## Portfolio content
 
-**All content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).** Every component reads from it, so content changes stay consistent across the site.
+Most portfolio copy and project details are maintained in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-| To change… | Edit |
+| Content | Data |
 | --- | --- |
-| Name, intro, email, LinkedIn, GitHub | `profile` |
-| A project, or a new one | `projects` |
-| Project highlights | `projectHighlights` (derived from `projects`) |
-| Skills and their notes | `skillCategories`, `skillEvidence` |
-| Design journey | `seasons` |
-| Design focus row | `topPicks` |
-| Intro highlight reel | `introSlides` |
-| Profile order (Recruiter / Designer / Creative) | `viewerProfiles` |
-| Opening title text | `profile.introLabel`, `profile.portfolioLabel` |
+| Name, role, introduction, contact details, social links | `profile` |
+| Education | `education` |
+| Project descriptions, tools, features, links, thumbnails | `projects` |
+| Skills and supporting notes | `skillCategories`, `skillEvidence` |
+| Design journey and process | `seasons` |
+| Design focus cards and intro slides | `topPicks`, `introSlides` |
+| Profile choices and section order | `viewerProfiles` |
 
-**Photo:** replace `pic1.jpeg` and `pic.png`, then run:
+Project thumbnails are in `public/images/projects/`. The resume PDF and generated portrait and social-share images are in `public/assets/`.
 
-```bash
-npm run images
-```
+### Rebuilding portrait and share images
 
-This rebuilds the responsive WebP portraits and the social share image in `public/assets/`.
+The `npm run images` script uses Sharp to generate the responsive WebP portraits and `og-image.jpg` in `public/assets/`. It expects `pic1.jpeg` (the high-resolution photo) and `pic.png` (the transparent cutout mask) in the project root. These source images are not included in the repository; the existing generated assets can be used without running this script.
 
-## What's inside
+## Projects featured
 
-```
+- **BillWise — Personal Finance & Bill Management App:** Mobile finance experience for recurring bills, due dates, shared expenses, and monthly spending.
+- **Sanovia — Healthcare Appointment Booking App:** Appointment-booking experience for doctor discovery, slot selection, and appointment management.
+- **ReWear — Sustainable Fashion Marketplace:** E-commerce experience for product discovery, filtering, product details, and checkout.
+
+The projects focus on product design and interactive prototypes, with Figma, FigJam, and design-system practices represented in the portfolio.
+
+## Technology
+
+- React 18 and TypeScript
+- Vite 6
+- Tailwind CSS 4
+- Framer Motion 11
+- Lenis smooth scrolling
+
+## Project structure
+
+```text
 src/
-  data/portfolio.ts        ← source of truth for portfolio content
-  App.tsx                  ← opening, portfolio-view selection, and overlays
-  components/
-    OpeningSequence        ← animated introduction
-    ProfileSelector        ← portfolio-view selection (changes section order only)
-    Navbar                 ← hide-on-scroll nav, profile switcher, mobile menu
-    Hero                   ← billboard: parallax portrait, particles, light streaks, floating chips
-    PlayIntro              ← ▶ Play Intro: zoom into portrait → highlight reel (pause, ← →, tap zones)
-    ContinueWatching       ← cards with real progress bars
-    About                  ← profile and education details
-    Journey stages         ← process stages and focus areas
-    Projects / ProjectCard ← pinned cards on desktop, swipe rail on touch
-    ProjectModal           ← full-screen project overlay with a shared-element transition
-    TopPicks               ← design-focus row
-    Skills                 ← design skill genres; each card shows context
-    Achievements           ← project highlights
-    ResumeViewer/ResumeModal ← designed resume sheet, PDF viewer, download
-    FinalCTA               ← contact links and email CTA
-    CustomCursor, fx.tsx   ← cursor states, magnetic buttons, 3D tilt, text reveals, particles
-  hooks/                   ← Lenis smooth scroll + scroll lock, media queries, section progress
-scripts/build-images.mjs   ← portrait/share-image pipeline (sharp)
+  data/portfolio.ts       Portfolio content and project data
+  components/             Portfolio sections, cards, and overlays
+  hooks/                  Smooth scrolling, media queries, section progress
+  App.tsx                 Main experience and view/profile composition
+  index.css               Global styles
+public/
+  assets/                 Portraits, resume PDF, and social-share image
+  images/projects/        Project thumbnails
+scripts/
+  build-images.mjs        Portrait and social-share image generator
 ```
 
-**Stack:** React 18, TypeScript, Vite 6, Tailwind CSS 4, Framer Motion 11, Lenis.
+## Accessibility and interaction
 
-## Projects
-
-- **Manufacturing ERP & Inventory Automation System** — Python, Flask, SQLite, SQL, Pandas, CSV
-- **Employee Attendance & Leave Automation System** — Python, Flask, SQLite, SQL, HTML, CSS, JavaScript
-- **Purchase Order Management System** — Python, Flask, SQLite, SQL, HTML, CSS, JavaScript
-
-## Accessibility and performance
-
-- `prefers-reduced-motion` is respected: smooth scroll, custom cursor, tilt, particles, grain and the pinned horizontal scroll turn off, and the opening jumps straight to its final frame.
-- Hover effects only run on devices with a precise pointer. Touch devices get tap interactions and native swipe rails.
-- The custom cursor appears only with a mouse or trackpad.
-- Overlays close with Esc, and the highlight reel supports Space and the ← → keys.
-- Portraits are responsive WebP files (25–90 KB). Overlays are code-split, and particles pause when they're off screen.
-
-## Keyboard shortcuts
-
-- **Opening:** Enter or Esc skips it.
-- **Play Intro:** Space pauses, ← and → change slides, Esc closes.
-- **Project and resume overlays:** Esc closes.
+- The experience respects the user's reduced-motion preference.
+- Touch devices use tap interactions and swipeable project rails; hover-only effects are limited to precise-pointer devices.
+- The opening sequence can be skipped with **Enter** or **Esc**.
+- The intro reel supports **Space** to pause, **Left/Right Arrow** to change slides, and **Esc** to close.
+- Project and resume overlays can be closed with **Esc**.
