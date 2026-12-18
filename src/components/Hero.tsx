@@ -36,16 +36,16 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    'Product Designer',
-    'UX Research',
-    `${projects.length} Concepts`,
-    'Figma & Design Systems',
+    'Data Analyst',
+    'SQL & Python',
+    `${projects.length} Portfolio Projects`,
+    'Excel & Power BI',
   ];
 
   const floating = [
-    { text: 'UX Research', sub: 'Discovery', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: 'Design Systems', sub: 'Consistency', pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Figma', sub: 'Product design tools', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: 'SQL Analysis', sub: 'Queries & trends', pos: 'left-[2%] top-[30%]', depth: 1 },
+    { text: 'Data Modeling', sub: 'BI foundations', pos: 'right-[0%] top-[18%]', depth: -1 },
+    { text: 'Power BI', sub: 'Interactive dashboards', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
 
   return (
@@ -149,7 +149,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
               onClick={onPlay}
               className="flex min-h-12 items-center gap-3 rounded-md bg-orange px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-orange-2 sm:px-8"
             >
-              <span className="text-lg">▶</span> Play Intro
+              <span className="text-lg">▶</span> Analyst Intro
             </button>
           </Magnetic>
           <Magnetic>
@@ -163,14 +163,14 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
                 onClick={() => scrollTo('#originals')}
                 className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
               >
-                <span className="text-xl leading-none">＋</span> My Work
+                <span className="text-xl leading-none">＋</span> View Projects
               </button>
             )}
           </Magnetic>
           <button
             type="button"
             onClick={() => scrollTo('#about')}
-            aria-label="More info"
+            aria-label="About Rohan Gaikwad"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
           >
             ⓘ

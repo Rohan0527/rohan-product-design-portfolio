@@ -13,12 +13,12 @@ export default function Seasons() {
   return (
     <>
       <SectionHeading
-        kicker={`${seasons.length} Design Stages`}
-        title="My Journey"
-        aside={<p className="max-w-xs text-sm text-mist">Explore the design process from foundations and research through prototyping and validation.</p>}
+        kicker={`${seasons.length} Analytics Stages`}
+        title="Learning & Practical Work"
+        aside={<p className="max-w-xs text-sm text-mist">Follow the learning path from SQL and Python foundations through dashboards and portfolio projects.</p>}
       />
 
-      <div className="rail gutter mb-8 flex gap-2 overflow-x-auto" role="tablist" aria-label="Design stages">
+      <div className="rail gutter mb-8 flex gap-2 overflow-x-auto" role="tablist" aria-label="Analytics learning stages">
         {seasons.map((s, i) => (
           <button
             key={s.number}

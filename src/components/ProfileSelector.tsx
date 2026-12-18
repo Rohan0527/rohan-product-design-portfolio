@@ -13,7 +13,7 @@ export function ProfileAvatar({ id, size = 'lg' }: { id: ProfileId; size?: 'sm' 
       </span>
     );
   }
-  const glyph = { recruiter: 'R', developer: '✦', creative: '✦' }[id];
+  const glyph = { recruiter: 'R', developer: 'A', creative: 'BI' }[id];
   return (
     <span
       className={`relative flex items-center justify-center overflow-hidden font-display text-bone ${box}`}

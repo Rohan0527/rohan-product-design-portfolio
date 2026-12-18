@@ -49,17 +49,19 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
               >
                 View Details
               </button>
-              <a
-                href={project.projectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="link"
-                aria-label={`Open ${project.title} in UX Pilot (opens in a new tab)`}
-                className="focus-ring flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-4 text-sm font-semibold text-bone backdrop-blur transition hover:border-bone"
-              >
-                <span>View Project</span>
-                <span aria-hidden>↗</span>
-              </a>
+              {(project.projectUrl || project.githubUrl || project.dashboardUrl) && (
+                <a
+                  href={project.projectUrl ?? project.githubUrl ?? project.dashboardUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  aria-label={`Open ${project.title} (opens in a new tab)`}
+                  className="focus-ring flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-4 text-sm font-semibold text-bone backdrop-blur transition hover:border-bone"
+                >
+                  <span>{project.dashboardUrl ? 'Open Dashboard' : project.githubUrl ? 'View on GitHub' : 'View Project'}</span>
+                  <span aria-hidden>↗</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

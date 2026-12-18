@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { education, profile, projects, skillCategories } from '../data/portfolio';
+import { certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
 import { EASE, Magnetic, SectionHeading } from './fx';
 
-/** THE FULL STORY — a designed resume preview plus view / download actions. */
+/** Professional profile preview plus view and download actions. */
 export default function ResumeSection({ onView }: { onView: () => void }) {
   return (
     <>
@@ -38,7 +38,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
             <Magnetic className="w-full">
               <a
                 href={profile.resumePdf}
-                download="Rohan-Gaikwad-Resume.pdf"
+                download="DA.pdf"
                 data-cursor="link"
                 className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
               >
@@ -127,6 +127,17 @@ export function ResumeSheet() {
             </div>
           ))}
 
+          <H>Experience</H>
+          {experience.map((item) => (
+            <div key={`${item.role}-${item.company}`} className="mb-4">
+              <div className="flex flex-wrap justify-between gap-x-3">
+                <p className="text-sm font-semibold text-bone">{item.role} | {item.company}</p>
+                <p className="text-xs text-smoke">{item.period}</p>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-mist">{item.description}</p>
+            </div>
+          ))}
+
           <H>Projects</H>
           {projects.map((p) => (
             <div key={p.id} className="mb-3">
@@ -149,6 +160,13 @@ export function ResumeSheet() {
               </p>
             ))}
           </div>
+
+          <H>Certifications &amp; Achievements</H>
+          <ul className="space-y-2 text-xs leading-relaxed text-mist">
+            {certifications.map((certification) => (
+              <li key={certification}>• {certification}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </article>

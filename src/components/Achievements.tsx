@@ -16,7 +16,7 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 export default function Achievements() {
   return (
     <>
-      <SectionHeading kicker="Selected work" title="Project Highlights" />
+      <SectionHeading kicker="Learning & practice" title="Certifications & Learning" />
 
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [perspective:1400px]">
         {projectHighlights.map((project, i) => (
@@ -34,7 +34,7 @@ export default function Achievements() {
                 <div className="relative flex items-center gap-1">
                   <Laurel side="l" />
                   <div className="px-1">
-                    <p className="text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-orange-highlight">PROJECT {String(i + 1).padStart(2, '0')}</p>
+                    <p className="text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-orange-highlight">LEARNING {String(i + 1).padStart(2, '0')}</p>
                   </div>
                   <Laurel side="r" />
                 </div>

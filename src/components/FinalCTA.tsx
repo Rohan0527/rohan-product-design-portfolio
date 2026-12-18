@@ -13,7 +13,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
   const ctas = [
-    { label: "Let's Build", href: "mailto:rohangaikwad2707@gmail.com", primary: true, cursor: 'play' },
+    { label: "Let's Connect", href: "mailto:rohangaikwad2707@gmail.com", primary: true, cursor: 'play' },
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link' },
     { label: 'Email', href: "mailto:rohangaikwad2707@gmail.com", cursor: 'link' },
@@ -30,13 +30,13 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        Contact & Collaboration
+Contact & Opportunities
       </motion.p>
       <motion.h2
         className="relative font-display leading-[0.85] text-bone"
         style={{ fontSize: 'clamp(3.4rem, 13vw, 12rem)', letterSpacing: spacing, filter: blur, opacity }}
       >
-        LET&apos;S CONNECT
+TURN DATA INTO INSIGHTS
       </motion.h2>
 
       <motion.div
@@ -89,7 +89,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
 
       <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
         <p className="text-[11px] leading-relaxed text-smoke">
-          © {new Date().getFullYear()} {profile.displayName}. Product design and development portfolio.
+          © {new Date().getFullYear()} {profile.displayName}. Data Analyst portfolio.
         </p>
       </footer>
     </section>

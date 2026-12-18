@@ -1,14 +1,14 @@
-# Rohan Gaikwad — Product Design Portfolio
+# Rohan Gaikwad — Data Analyst Portfolio
 
-A personal portfolio for showcasing product design and UI/UX projects, design skills and process, and professional information. The experience includes interactive project details, multiple portfolio views, an intro reel, and a resume viewer.
+A personal portfolio for showcasing data analysis, SQL, Python, Excel, Power BI, and business intelligence work. The experience includes interactive project details, multiple portfolio views, an intro reel, and a resume viewer.
 
-## Featured projects
+## Portfolio projects
 
-- **[BillWise — Personal Finance & Bill Management App](https://uxpilot.ai/s/43e5cf6321025e417daa33048baea207):** A mobile-first finance experience for recurring bills, due dates, shared expenses, and monthly spending.
-- **[Sanovia — Healthcare Appointment Booking App](https://uxpilot.ai/s/540510b118a1cb13ce64acf96d92cda9):** An appointment-booking experience for doctor discovery, appointment slots, and appointment management.
-- **[ReWear — Sustainable Fashion Marketplace](https://uxpilot.ai/s/1aeaa550593bfe2d3e5a83e6c0d72834):** An e-commerce experience for product discovery, search filters, product details, and checkout.
+- **Retail Sales & Performance Analysis | Sales Analytics Dashboard:** Microsoft Excel, SQL, and Power BI.
+- **Personal Finance & Expense Analysis | Financial Analytics Dashboard:** Microsoft Excel, SQL, and Power BI.
+- **Healthcare Appointment & Operations Analysis | Healthcare Analytics Dashboard:** Python, Pandas, SQL, and Power BI.
 
-The links above are the project destinations configured in the portfolio.
+Project repositories and dashboards are not linked until real destinations are available.
 
 ## Technology
 
@@ -64,7 +64,7 @@ tsconfig*.json            TypeScript configuration
 ## Portfolio assets and content
 
 - Project thumbnails are stored in `public/images/projects/`.
-- The resume PDF is `public/assets/Rohan-Gaikwad-Resume-2026.pdf`.
+- The resume PDF is `public/assets/DA.pdf`.
 - Portrait and social-sharing images are stored in `public/assets/`.
 - Project descriptions, contact and social links, skills, and other portfolio content are maintained in `src/data/portfolio.ts`.
 

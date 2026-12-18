@@ -4,9 +4,9 @@ import { EASE, SectionHeading, Tilt } from './fx';
 
 export default function About() {
   const facts = [
-    { k: 'Now', v: 'B.Tech, CSE', s: `${education[0].school} · ${education[0].score}` },
-    { k: 'Project work', v: 'Python web applications', s: 'ERP · Attendance · Purchase orders' },
-    { k: 'Primary language', v: 'Java', s: 'with Python, C, C++' },
+    { k: 'Education', v: 'B.Tech, CSE', s: `${education[0].school} · ${education[0].score}` },
+    { k: 'Analytics focus', v: 'SQL, Python & BI', s: 'Data cleaning · EDA · dashboards' },
+    { k: 'Core tools', v: 'Excel & Power BI', s: 'Python, Pandas, NumPy and Seaborn' },
     { k: 'Based in', v: profile.location, s: 'India' },
   ];
 
@@ -39,7 +39,7 @@ export default function About() {
                 <p className="text-[10px] font-bold tracking-[0.3em] text-orange-2">PROFILE</p>
                 <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
               </div>
-              <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">DESIGNER</span>
+              <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">ANALYST</span>
             </div>
           </div>
         </Tilt>

@@ -58,30 +58,30 @@ export function ProjectArt({ project, className = '', showOverlay = true }: { pr
           </radialGradient>
         </defs>
         <circle cx="290" cy="120" r="130" fill={`url(#g-${project.id})`} />
-        {project.motif === 'finance' && (
-          <g transform="translate(210 54)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
-            <rect x="0" y="16" width="150" height="104" rx="14" />
-            <path d="M0 43h150M18 84h38M18 99h62" strokeOpacity="0.55" />
-            <circle cx="116" cy="84" r="20" />
-            <path d="M116 73v22m-7-16c0-5 14-5 14 0s-14 5-14 10 14 5 14 0" strokeLinecap="round" />
-            <path d="M22 1h64M22 9h40" strokeLinecap="round" strokeOpacity="0.45" />
+        {project.motif === 'commerce' && (
+          <g transform="translate(210 48)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
+            <rect x="0" y="18" width="150" height="150" rx="14" />
+            <path d="M18 142V92m28 50V72m28 70V108m28 34V56m28 86V82" strokeLinecap="round" />
+            <path d="M18 142h112M18 92h112M18 72h112M18 56h112" strokeOpacity="0.22" />
+            <circle cx="116" cy="34" r="18" />
+            <path d="m108 34 6 6 11-13" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
-        {project.motif === 'healthcare' && (
-          <g transform="translate(216 50)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
-            <rect x="14" y="0" width="126" height="168" rx="18" />
-            <path d="M48 0v18h58V0M14 42h126" strokeOpacity="0.6" />
-            <path d="M66 68h22v18h18v22H88v18H66v-18H48V86h18z" strokeLinejoin="round" />
-            <circle cx="77" cy="150" r="4" fill={a} stroke="none" />
-            <path d="M0 100h18m-9-9v18M145 74h28m-14-14v28" strokeLinecap="round" strokeOpacity="0.5" />
+        {(project.motif === 'sales' || project.motif === 'hr') && (
+          <g transform="translate(204 44)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
+            <rect x="0" y="0" width="156" height="168" rx="14" />
+            <path d="M18 18h120M18 48h120M18 78h120M18 108h120M18 138h120" strokeOpacity="0.22" />
+            <path d="M18 138v-42l28-18 24 18 28-42 40-18" strokeLinejoin="round" />
+            <circle cx="46" cy="78" r="4" fill={a} stroke="none" /><circle cx="70" cy="96" r="4" fill={a} stroke="none" /><circle cx="98" cy="54" r="4" fill={a} stroke="none" /><circle cx="138" cy="36" r="4" fill={a} stroke="none" />
           </g>
         )}
-        {project.motif === 'fashion' && (
-          <g transform="translate(204 50)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
-            <path d="M72 20c0-14 8-22 18-22s18 8 18 22" strokeLinecap="round" />
-            <path d="M90 20 12 66l9 14 22-11 9 128h76l9-128 22 11 9-14z" strokeLinejoin="round" />
-            <path d="m48 69 42 24 42-24M90 93v104" strokeOpacity="0.45" />
-            <path d="M24 212h132" strokeLinecap="round" strokeOpacity="0.45" />
+        {project.motif === 'churn' && (
+          <g transform="translate(210 48)" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="2">
+            <rect x="0" y="18" width="150" height="150" rx="14" />
+            <circle cx="75" cy="93" r="46" strokeOpacity="0.55" />
+            <path d="M75 47v46l33 25" strokeLinecap="round" />
+            <circle cx="75" cy="93" r="5" fill={a} stroke="none" />
+            <path d="M18 18h34M18 30h20" strokeLinecap="round" />
           </g>
         )}
       </svg>

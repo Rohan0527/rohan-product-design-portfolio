@@ -90,20 +90,28 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               {project.logline}
             </motion.p>
 
+            {(!project.projectUrl && !project.githubUrl && !project.dashboardUrl) && (
+              <motion.p variants={block} className="mt-4 max-w-3xl rounded-lg border border-cyan-300/20 bg-cyan-300/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
+                Planned portfolio project. Dataset, repository, dashboard, and numerical findings will be shown here only when available.
+              </motion.p>
+            )}
+
             <motion.div variants={block} className="mt-6 flex flex-wrap gap-3">
-              <Magnetic>
-                <a
-                  href={project.projectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="link"
-                  aria-label={`Open ${project.title} in UX Pilot (opens in a new tab)`}
-                  className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-                >
-                  <span>View Project</span>
-                  <span aria-hidden>↗</span>
-                </a>
-              </Magnetic>
+              {(project.projectUrl || project.githubUrl || project.dashboardUrl) && (
+                <Magnetic>
+                  <a
+                    href={project.projectUrl ?? project.githubUrl ?? project.dashboardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="link"
+                    aria-label={`Open ${project.title} (opens in a new tab)`}
+                    className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+                  >
+                    <span>{project.dashboardUrl ? 'Open Dashboard' : project.githubUrl ? 'View on GitHub' : 'View Project'}</span>
+                    <span aria-hidden>↗</span>
+                  </a>
+                </Magnetic>
+              )}
             </motion.div>
 
             {/* impact */}
@@ -126,6 +134,21 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                 ))}
               </div>
             </motion.section>}
+
+            <motion.div variants={block} className="mt-12 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ['Business Problem', 'Translate a real business question into an analytical objective.'],
+                ['Dataset Description', 'Document the source, fields, and data quality considerations when available.'],
+                ['Analysis Workflow', 'Clean, transform, explore, visualize, and summarize the evidence.'],
+                ['Key Findings', 'Numerical findings are omitted until supported by an actual dataset.'],
+                ['Business Recommendations', 'Recommend actions only from verified project findings.'],
+              ].map(([title, detail]) => (
+                <div key={title} className="bg-ink p-5">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-orange-2">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{detail}</p>
+                </div>
+              ))}
+            </motion.div>
 
             <div className={`mt-12 grid gap-10 ${project.build.length ? 'lg:grid-cols-[3fr_2fr]' : ''}`}>
               {project.build.length > 0 && <motion.section variants={block}>

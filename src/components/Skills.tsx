@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { skillCategories, skillEvidence, type Skill } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 
-const HUES = ['#FF8733', '#FF9D52', '#FFB36B', '#E8792A'];
+const HUES = ['#35C4F0', '#20D4C9', '#6F9EFF', '#38D3AE'];
 
 export default function Skills() {
   const [cat, setCat] = useState(0);
@@ -12,7 +12,7 @@ export default function Skills() {
 
   return (
     <>
-      <SectionHeading kicker="Capabilities" title="Design Skills" aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to explore related design methods and project work.</p>} />
+      <SectionHeading kicker="Capabilities" title="Data Analyst Skills" aside={<p className="max-w-xs text-sm text-mist">Explore the tools and analytical skills used across SQL, Python, Excel, and Power BI projects.</p>} />
 
       <div className="gutter grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
         {/* genre list */}
